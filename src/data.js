@@ -1,5 +1,5 @@
 export const PROFILE = {
-  first: 'Suwasthiga',
+  first: 'SUWASTHIGA',
   full: 'Suwasthiga Nagendramoorthy',
   email: 'Suwasthimoorthy19@gmail.com',
   github: 'https://github.com/suwasthi',
@@ -160,7 +160,7 @@ export const JOURNEY = [
   { type: 'lead', date: '2025', title: 'Company Calling Panel Member', org: '"Are You Ready 2025?" career fair, Rotaract Club of UoM' },
   { type: 'lead', date: '2025', title: 'Delegate Handling Member', org: 'Mora Media Awards' },
   {
-    type: 'work', date: 'Dec 2025 – May 2026', title: 'Software Engineer Intern', org: 'Fetchseed (Pvt) Ltd',
+    type: 'work', date: 'Dec 2025 – May 2026', title: 'Software Engineer Intern', org: 'Fetchseed (Pvt) Ltd', url: 'https://www.fetchseed.com',
     tags: ['Hyperledger Fabric', 'Hyperledger FireFly', 'React', 'REST APIs'],
   },
   {
