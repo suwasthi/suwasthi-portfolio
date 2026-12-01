@@ -247,7 +247,7 @@ dialog.sheet[open] { animation: pop .32s cubic-bezier(.2, .8, .2, 1); }
 .jitem.on .jnode { background: var(--f); border-color: var(--f); color: var(--onf); transform: scale(1.12); }
 .jitem.now.on .jnode::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 3px solid var(--f); animation: ping 1.8s ease-out infinite; }
 @keyframes ping { to { transform: scale(1.6); opacity: 0; } }
-.jcard { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px 22px; opacity: 0; transform: translateX(-40px) rotate(-2deg); transition: opacity .6s, transform .7s cubic-bezier(.2, .8, .2, 1), box-shadow .3s, border-color .3s; }
+.jcard { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 20px 22px; opacity: 0; transform: translateX(-40px) rotate(-2deg); transition: opacity .6s var(--jd, 0ms), transform .7s cubic-bezier(.2, .8, .2, 1) var(--jd, 0ms), box-shadow .3s, border-color .3s; }
 .jitem.r .jcard { transform: translateX(40px) rotate(2deg); }
 .jitem.in .jcard { opacity: 1; transform: none; }
 .jcard:hover { box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--f) 50%, var(--line)); transform: translateY(-4px); }
