@@ -353,6 +353,10 @@ dialog.palette[open] { animation: pop .22s cubic-bezier(.2, .8, .2, 1); }
 .totop svg { width: 22px; height: 22px; }
 .totop.show { opacity: 1; transform: none; pointer-events: auto; }
 
+.jorg a { color: var(--acc); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.jorg a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.jorg a svg { width: 14px; height: 14px; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
