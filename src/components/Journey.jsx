@@ -18,6 +18,18 @@ export default function Journey() {
   const list = useRef(null);
   const fill = useRef(null);
   const [reached, setReached] = useState(0);
+  const [picked, setPicked] = useState(false);
+
+  const choose = (k) => {
+    setFilter(k);
+    setPicked(true);
+    const el = list.current;
+    if (el && el.getBoundingClientRect().top < 0) {
+      const bar = document.querySelector('.jbar');
+      const offset = 64 + (bar ? bar.offsetHeight : 0) + 16;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
+    }
+  };
 
   useEffect(() => {
     const on = () => {
@@ -42,7 +54,8 @@ export default function Journey() {
     };
   }, [filter]);
 
-  const current = items[Math.max(0, reached - 1)];
+  const seen = Math.min(reached, items.length);
+  const current = items[Math.max(0, seen - 1)];
 
   return (
     <section className="band journey" id="journey">
@@ -55,35 +68,36 @@ export default function Journey() {
         <div className="jbar">
           <div className="jfilter" role="group" aria-label="Show in the journey">
             {Object.entries(TYPES).map(([k, [label, Icon]]) => (
-              <button key={k} type="button" aria-pressed={filter === k} onClick={() => setFilter(k)}>
+              <button key={k} type="button" aria-pressed={filter === k} onClick={() => choose(k)}>
                 <Icon aria-hidden="true" />{label}
               </button>
             ))}
           </div>
           <div className="jnow" aria-live="polite">
             <span className="jnow-k">Now at</span>
-            <span className="jnow-v">{reached ? current.date : 'the start'}</span>
+            <span className="jnow-v">{seen && current ? current.date : 'the start'}</span>
             <span className="jmeter" aria-hidden="true">
-              <i style={{ width: `${(reached / items.length) * 100}%` }} />
+              <i style={{ width: `${items.length ? (seen / items.length) * 100 : 0}%` }} />
             </span>
-            <span className="jnow-n">{reached} of {items.length}</span>
+            <span className="jnow-n">{seen} of {items.length}</span>
           </div>
         </div>
 
         <div className="jlist" ref={list}>
           <div className="jrail" aria-hidden="true"><div className="jfill" ref={fill} /></div>
-          {items.map((j, i) => <JItem key={j.title + j.date} j={j} side={i % 2 ? 'r' : 'l'} on={i < reached} />)}
+          {items.map((j, i) => <JItem key={j.title + j.date} j={j} i={i} side={i % 2 ? 'r' : 'l'} on={i < seen} show={picked} />)}
         </div>
       </div>
     </section>
   );
 }
 
-function JItem({ j, side, on }) {
+function JItem({ j, i, side, on, show }) {
   const [ref, inView] = useInView(0.25);
   const [label, Icon] = TYPES[j.type];
   return (
-    <div ref={ref} className={`jitem ${side}${inView ? ' in' : ''}${on ? ' on' : ''}${j.now ? ' now' : ''}`}>
+    <div ref={ref} style={show ? { '--jd': `${Math.min(i, 6) * 50}ms` } : undefined}
+      className={`jitem ${side}${inView || show ? ' in' : ''}${on ? ' on' : ''}${j.now ? ' now' : ''}`}>
       <div className="jnode" aria-hidden="true"><Icon /></div>
       <article className={`jcard t-${j.type}`}>
         <div className="jtop">
