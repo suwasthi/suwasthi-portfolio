@@ -11,7 +11,6 @@ npm install
 npm run dev
 ```
 
-Open the link it prints (usually http://localhost:5173).
 
 ## Deploy to Vercel
 
