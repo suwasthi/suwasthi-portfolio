@@ -8,11 +8,11 @@ export const PROFILE = {
 };
 
 export const ROLES = [
-  'embedded engineer',
-  'FPGA designer',
-  'software engineer',
-  'IoT builder',
-  'full-stack developer',
+  'Embedded Engineer',
+  'FPGA Designer',
+  'Software Engineer',
+  'IoT Builder',
+  'Full-Stack Developer',
 ];
 
 export const PROJECTS = [
