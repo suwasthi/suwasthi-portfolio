@@ -48,7 +48,7 @@ export default function Journey() {
     <section className="band journey" id="journey">
       <div className="wrap">
         <Reveal>
-          <h2>My journey</h2>
+          <h2>My Journey</h2>
           <p className="lead">From a school in Jaffna to university in Moratuwa and into industry. Scroll down to follow the path.</p>
         </Reveal>
 
