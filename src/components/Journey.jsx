@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { FiBookOpen, FiBriefcase, FiUsers, FiAward, FiStar } from 'react-icons/fi';
+import { FiBookOpen, FiBriefcase, FiUsers, FiAward, FiStar, FiExternalLink } from 'react-icons/fi';
 import { JOURNEY } from '../data';
 import { useInView } from '../hooks';
 import Reveal from './Reveal.jsx';
@@ -91,7 +91,9 @@ function JItem({ j, side, on }) {
           <span className="jdate">{j.date}</span>
         </div>
         <h3>{j.title}</h3>
-        <div className="jorg">{j.org}</div>
+        <div className="jorg">
+          {j.url ? <a href={j.url} target="_blank" rel="noreferrer">{j.org} <FiExternalLink aria-hidden="true" /></a> : j.org}
+        </div>
         {j.text && <p>{j.text}</p>}
         {j.tags && <div className="jtags">{j.tags.map((t) => <span key={t}>{t}</span>)}</div>}
         {j.now && <div className="jhere"><i />Where I am now</div>}
