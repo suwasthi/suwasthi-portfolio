@@ -1,5 +1,5 @@
 export const PROFILE = {
-  first: 'SUWASTHIGA',
+  first: 'Suwasthiga',
   full: 'Suwasthiga Nagendramoorthy',
   email: 'Suwasthimoorthy19@gmail.com',
   github: 'https://github.com/suwasthi',
