@@ -44,7 +44,7 @@ export default function Hero() {
           <div className="tilt-in">
             <img src={photo} alt="Portrait of Suwasthiga Nagendramoorthy" width="640" height="640" />
             <span className="glare" aria-hidden="true" />
-            <div className="badge b1"><i />Open to opportunities</div>
+            <div className="badge b1"><i />Ready for what's next</div>
             <div className="badge b2">Computer Engineering, UoM</div>
           </div>
         </div>

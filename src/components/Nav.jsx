@@ -47,7 +47,13 @@ export default function Nav() {
     <>
       <header className="bar">
         <div className="wrap">
-          <a className="logo" href="#home" aria-label="Back to top">SN</a>
+          <a className="logo" href="#home" aria-label="Back to top">
+            <span className="brand-initials" aria-hidden="true">SN<span className="brand-caret">|</span></span>
+            <svg className="brand-chip" viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="13" y="13" width="22" height="22" rx="4" fill="none" stroke="currentColor" strokeWidth="2.5" />
+              <path d="M20 20h8v8h-8zM20 7v6m8-6v6M20 35v6m8-6v6M7 20h6m-6 8h6m22-8h6m-6 8h6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" />
+            </svg>
+          </a>
           <nav className="links" aria-label="Sections">
             {SECTIONS.map(([id, label]) => (
               <a key={id} href={'#' + id} className={active === id ? 'on' : ''}>{label}</a>

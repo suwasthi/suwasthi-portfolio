@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#ff6a3d"/><text x="32" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="24" fill="#1c0a02">SN</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#17120f"/>
+  <text x="27" y="41" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="25" font-weight="700" letter-spacing="-2" fill="#fff">SN</text>
+  <path d="M43 44h9" stroke="#ff6a3d" stroke-linecap="round" stroke-width="3"/>
+</svg>
